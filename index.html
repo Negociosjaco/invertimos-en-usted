@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Invertimos en Usted</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
+<style>
+/* Showroom: full-bleed photo hero with model selector, inventory cards, one large "stage" per listing */
+:root{--bg:#fff;--soft:#f2f3f4;--fg:#111315;--muted:#5d646b;--line:#dde0e3;--btn:#111315;--on-btn:#fff;--accent:#1857d6;--font:"Archivo",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0c0d;--soft:#15171a;--fg:#f1f2f3;--muted:#9aa1a9;--line:#292d32;--btn:#f1f2f3;--on-btn:#0b0c0d;--accent:#6d9bff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0c0d;--soft:#15171a;--fg:#f1f2f3;--muted:#9aa1a9;--line:#292d32;--btn:#f1f2f3;--on-btn:#0b0c0d;--accent:#6d9bff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--font)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;line-height:1.02;font-stretch:118%;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-block:12px}
+.logo{font-stretch:125%;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+nav{display:flex;gap:22px;font-size:.9rem;overflow-x:auto;max-width:100%;white-space:nowrap}
+.btn{display:inline-block;padding:12px 24px;background:var(--btn);color:var(--on-btn);border:1px solid var(--btn);border-radius:3px;font-weight:600;font-size:.92rem;text-align:center}
+.btn.ghost{background:transparent;color:var(--fg)}
+.hero{position:relative;background:#101214}
+.hero img{display:block;width:100%;height:clamp(300px,56vw,620px);object-fit:cover}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-top:3px solid transparent;padding:14px 6px 16px;text-align:left;color:var(--muted);min-width:0}
+.tabs button[aria-pressed="true"]{border-top-color:var(--fg);color:var(--fg)}
+.tabs b{display:block;font-stretch:112%}
+.tabs span{font-size:.85rem;font-variant-numeric:tabular-nums}
+.intro{padding-block:56px 28px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+h1{font-size:clamp(2.2rem,6vw,4.6rem);max-width:15ch}
+.intro p{color:var(--muted);max-width:40ch;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{border:1px solid var(--line);background:none;border-radius:99px;padding:7px 18px}
+.filters button[aria-pressed="true"]{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--soft);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card div{padding:18px}
+.card h3{font-size:1.3rem}
+.card p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+.card strong{display:block;margin-top:14px;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.card:hover h3{color:var(--accent)}
+section.item{padding-block:88px 0}
+.head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:22px}
+.head h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+.head p{margin:8px 0 0;color:var(--muted)}
+.price{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700;font-stretch:112%;font-variant-numeric:tabular-nums}
+.price small{display:block;font-size:.85rem;font-weight:400;font-stretch:100%;color:var(--muted)}
+.stage{background:var(--soft);height:clamp(280px,56vw,640px);position:relative}
+.stage img{width:100%;height:100%;object-fit:contain;display:block}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:1.3rem;line-height:1}
+.prev{left:10px}.next{right:10px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+.thumbs button{flex:0 0 92px;padding:0;border:2px solid transparent;background:none}
+.thumbs button[aria-current="true"]{border-color:var(--fg)}
+.thumbs img{width:100%;height:64px;object-fit:cover;display:block}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-top:18px}
+.specs div{padding:20px 12px 20px 0;min-width:0}
+.specs b{display:block;font-size:clamp(1.2rem,2.6vw,2rem);font-stretch:112%;line-height:1.2}
+.specs span{color:var(--muted);font-size:.86rem}
+.list{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));column-gap:28px}
+.list li{padding:11px 0;border-bottom:1px solid var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+footer{margin-top:100px;background:var(--soft);padding-block:64px}
+footer h2{font-size:clamp(1.9rem,4vw,3rem)}
+.tel{font-size:clamp(2rem,7vw,3.6rem);font-weight:700;margin:14px 0 0;user-select:all;font-variant-numeric:tabular-nums}
+@media (max-width:640px){nav{gap:16px;font-size:.82rem}.specs{grid-template-columns:1fr 1fr}.actions .btn{flex:1 1 100%}.tabs b{font-size:.85rem}header{position:static}html{scroll-padding-top:8px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.intro-logo{position:fixed;inset:0;z-index:50;background:#08090a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;border:0;width:100%;animation:salir .7s ease 2.6s forwards}
+.intro-logo b{font-size:clamp(1.6rem,6vw,3.6rem);font-stretch:125%;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;animation:entrar 1.4s ease both}
+.intro-logo i{display:block;height:1px;width:min(320px,70vw);background:#fff;animation:linea 1.6s ease .5s both}
+@keyframes entrar{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes linea{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes salir{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.intro-logo{display:none}}
+</style>
+</head>
+<body>
+
+<button class="intro-logo" id="splash" aria-label="Entrar al sitio"><b>Invertimos<br>en Usted</b><i></i></button>
+
+<header><div class="wrap">
+  <a class="logo" href="#inicio">Invertimos en Usted</a>
+  <nav><a href="#citroen">Citroën</a><a href="#pioneer">Pioneer</a><a href="#edificio">Edificio en Jacó</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<main id="inicio">
+<div class="hero"><img id="heroImg" src="img/mula-1.jpg" alt="Honda Pioneer 1000LE" style="object-position:50% 45%"></div>
+<div class="wrap">
+  <div class="tabs" id="tabs">
+    <button aria-pressed="true" data-img="img/mula-1.jpg" data-pos="50% 45%"><b>Pioneer 1000LE</b><span>$33,000</span></button>
+    <button aria-pressed="false" data-img="img/van-1.jpg" data-pos="50% 55%"><b>Citroën 2020</b><span>₡6.800.000</span></button>
+    <button aria-pressed="false" data-img="img/edificio-1.jpg" data-pos="55% 50%"><b>Edificio en Jacó</b><span>$1,443,100</span></button>
+  </div>
+  <div class="intro">
+    <h1>Vehículos y propiedades en venta</h1>
+    <p>Vea las fotos, revise los detalles y coordine su consulta directamente al 8692-6474.</p>
+  </div>
+  <div class="filters" id="filters">
+    <button aria-pressed="true" data-f="todo">Todo</button>
+    <button aria-pressed="false" data-f="vehiculo">Vehículos</button>
+    <button aria-pressed="false" data-f="propiedad">Propiedades</button>
+  </div>
+  <div class="cards">
+    <a class="card" data-t="vehiculo" href="#citroen"><img src="img/van-1.jpg" alt="Citroën 2020 blanco"><div><h3>Citroën 2020</h3><p>Panel de carga · Marchamo incluido</p><strong>₡6.800.000</strong></div></a>
+    <a class="card" data-t="vehiculo" href="#pioneer"><img src="img/mula-1.jpg" alt="Mula Honda Pioneer verde"><div><h3>Pioneer 1000LE</h3><p>8,600 km · Entrega inmediata</p><strong>$33,000</strong></div></a>
+    <a class="card" data-t="propiedad" href="#edificio"><img src="img/edificio-1.jpg" alt="Edificio en venta en Playa Jacó"><div><h3>Edificio en Playa Jacó</h3><p>1.300 m² de construcción · 15 habitaciones</p><strong>$1,443,100 USD</strong></div></a>
+  </div>
+
+  <section class="item" id="citroen">
+    <div class="head"><div><h2>Citroën 2020</h2><p>¡Oportunidad de compra! Adquiera este Citroën por un excelente precio.</p></div><div class="price">₡6.800.000<small>Precio de venta</small></div></div>
+    <div class="gallery" data-alt="Citroën 2020" data-imgs="van-1,van-2,van-3,van-4,van-5,van-6,van-7,van-8,van-9"></div>
+    <div class="specs"><div><b>2020</b><span>Modelo</span></div><div><b>Manual</b><span>Transmisión</span></div><div><b>Panel</b><span>De carga</span></div><div><b>Incluido</b><span>Marchamo</span></div></div>
+    <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50686926474?text=Hola%2C%20me%20interesa%20el%20Citro%C3%ABn%202020">Consultar por WhatsApp</a><a class="btn ghost" href="tel:+50686926474">Llamar al 8692-6474</a></div>
+  </section>
+
+  <section class="item" id="pioneer">
+    <div class="head"><div><h2>Honda Pioneer 1000LE</h2><p>Mula con entrega inmediata.</p></div><div class="price">$33,000<small>Precio de venta</small></div></div>
+    <div class="gallery" data-alt="Honda Pioneer 1000LE" data-imgs="mula-1,mula-2,mula-3"></div>
+    <div class="specs"><div><b>8,600</b><span>Kilómetros</span></div><div><b>Automática</b><span>Con shifters</span></div><div><b>Al día</b><span>Placas</span></div><div><b>Inmediata</b><span>Entrega</span></div></div>
+    <ul class="list"><li>Techo original</li><li>Winche</li><li>Parabrisas con pliegue</li><li>Canasta de espacio extra</li><li>Llantas radiales casi nuevas</li></ul>
+    <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50686926474?text=Hola%2C%20me%20interesa%20la%20mula%20Pioneer%201000LE">Consultar por WhatsApp</a><a class="btn ghost" href="tel:+50686926474">Llamar al 8692-6474</a></div>
+  </section>
+
+  <section class="item" id="edificio">
+    <div class="head"><div><h2>Edificio en Playa Jacó</h2><p>Todo equipado, con bases para 4 pisos.</p></div><div class="price">$1,443,100<small>USD</small></div></div>
+    <div class="gallery" data-alt="Edificio en venta en Playa Jacó" data-imgs="edificio-1"></div>
+    <div class="specs"><div><b>1.077 m²</b><span>Terreno</span></div><div><b>1.300 m²</b><span>Construcción</span></div><div><b>15</b><span>Habitaciones</span></div><div><b>4 pisos</b><span>Capacidad de las bases</span></div></div>
+    <ul class="list"><li>Todo equipado</li><li>Food truck con terraza</li><li>Piscina</li><li>Circuito de cámaras</li></ul>
+    <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50686926474?text=Hola%2C%20me%20interesa%20el%20edificio%20en%20Playa%20Jac%C3%B3">Consultar por WhatsApp</a><a class="btn ghost" href="tel:+50686926474">Llamar al 8692-6474</a></div>
+  </section>
+</div>
+</main>
+
+<footer id="contacto"><div class="wrap">
+  <h2>Coordine su consulta</h2>
+  <p class="tel">+506 8692-6474</p>
+  <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50686926474">Escribir por WhatsApp</a><button class="btn ghost" id="copy">Copiar número</button></div>
+</div></footer>
+
+<script>
+const splash=document.getElementById('splash');splash.onclick=()=>splash.remove();splash.addEventListener('animationend',e=>{if(e.animationName==='salir')splash.remove()});
+const $=(s,e=document)=>[...e.querySelectorAll(s)];
+const press=(list,on)=>list.forEach(b=>b.setAttribute('aria-pressed',b===on));
+$('#tabs button').forEach(b=>b.onclick=()=>{press($('#tabs button'),b);const i=document.getElementById('heroImg');i.src=b.dataset.img;i.alt=b.querySelector('b').textContent;i.style.objectPosition=b.dataset.pos});
+$('#filters button').forEach(b=>b.onclick=()=>{press($('#filters button'),b);$('.card').forEach(c=>c.hidden=b.dataset.f!=='todo'&&c.dataset.t!==b.dataset.f)});
+$('.gallery').forEach(g=>{
+  const names=g.dataset.imgs.split(','),alt=g.dataset.alt,many=names.length>1;let n=0;
+  g.innerHTML='<div class="stage"><img alt="">'+(many?'<button class="arrow prev" aria-label="Foto anterior">‹</button><button class="arrow next" aria-label="Foto siguiente">›</button>':'')+'</div>'+(many?'<div class="thumbs">'+names.map((x,i)=>`<button aria-label="Foto ${i+1}"><img src="img/${x}.jpg" alt="" loading="lazy"></button>`).join('')+'</div>':'');
+  const img=g.querySelector('.stage img'),th=$('.thumbs button',g);
+  const show=i=>{n=(i+names.length)%names.length;img.src=`img/${names[n]}.jpg`;img.alt=`${alt}, foto ${n+1}`;th.forEach((t,k)=>t.setAttribute('aria-current',k===n))};
+  th.forEach((t,i)=>t.onclick=()=>show(i));
+  if(many){g.querySelector('.prev').onclick=()=>show(n-1);g.querySelector('.next').onclick=()=>show(n+1)}
+  show(0);
+});
+document.getElementById('copy').onclick=e=>{const b=e.target;navigator.clipboard.writeText('+506 8692-6474').then(()=>b.textContent='Número copiado').catch(()=>{getSelection().selectAllChildren(document.querySelector('.tel'));b.textContent='Número seleccionado'})};
+</script>
+
+</body>
+</html>
